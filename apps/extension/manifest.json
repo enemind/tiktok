@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "TikTok Intelligence Research",
+  "version": "0.1.0",
+  "description": "Save visible public TikTok video details for your creator research workspace.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://www.tiktok.com/*"],
+  "action": { "default_title": "TikTok Intelligence" },
+  "background": { "service_worker": "src/background.js" },
+  "content_scripts": [{
+    "matches": ["https://www.tiktok.com/*"],
+    "js": ["src/content.js"],
+    "run_at": "document_idle"
+  }]
+}
